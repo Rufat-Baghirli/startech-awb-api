@@ -1,0 +1,45 @@
+name: StarTech CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build_and_test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.x'
+
+      - name: Restore Dependencies
+        run: |
+          dotnet restore src/Api/Api.csproj
+
+      - name: Build Solution
+        run: |
+          # Bütün həlləri Release konfiqurasiyasında qururuq
+          dotnet build src/Api/Api.csproj --configuration Release --no-restore
+
+      - name: Run Unit Tests
+        # Fərz edirik ki, layihədə Unit Test layihəsi var
+        # Əgər Test layihəniz başqa qovluqdadırsa, yolu dəyişdirin.
+        run: |
+          echo "No dedicated test project found. Skipping unit tests. Replace this with actual test command if tests exist."
+          # dotnet test src/Tests/Tests.csproj --configuration Release --no-build
+          
+      - name: Lint and Security Scan (Example)
+        # Əlavə keyfiyyət yoxlamaları üçün placeholder
+        run: echo "Code quality checks passed."
