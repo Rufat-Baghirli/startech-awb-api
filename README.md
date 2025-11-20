@@ -1,4 +1,4 @@
-\# StarTech AWB Management API
+\# startech-awb-api
 
 
 
@@ -6,7 +6,7 @@
 
 
 
-StarTech AWB Management API - cargolar üçün paket və manifest idarəetmə sistemidir. Layihə \*\*Client Credentials Flow\*\* autentifikasiya mexanizmi ilə təmin olunmuş RESTful API xidmətidir.
+startech-awb-api - cargolar üçün paket və manifest idarəetmə sistemidir. Layihə \*\*Client Credentials Flow\*\* autentifikasiya mexanizmi ilə təmin olunmuş RESTful API xidmətidir.
 
 
 
